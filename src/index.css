@@ -1,0 +1,101 @@
+@import "tailwindcss";
+@source not "../public/showcase";
+
+@theme {
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #0a0908;
+  --color-ink-soft: #100e0c;
+  --color-surface: #151210;
+  --color-surface-2: #1b1714;
+  --color-line: #2b2620;
+
+  --color-bone: #f3efe6;
+  --color-bone-dim: #cdc7ba;
+  --color-bone-muted: #8f887b;
+
+  --color-copper: #b98a5e;
+  --color-copper-soft: #d6b184;
+  --color-copper-deep: #8c6540;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-ink);
+  color: var(--color-bone);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--color-copper);
+  color: var(--color-ink);
+}
+
+/* faint faceted gold grid — a quiet, premium texture behind the page,
+   faded toward the edges so it reads as ambiance, not decoration */
+.facet {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.5;
+  background-image:
+    repeating-linear-gradient(30deg, transparent 0 68px, rgba(185, 138, 94, 0.55) 68px 69px, transparent 69px 138px),
+    repeating-linear-gradient(-30deg, transparent 0 68px, rgba(185, 138, 94, 0.55) 68px 69px, transparent 69px 138px);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 65% 0%, black 0%, transparent 72%);
+  mask-image: radial-gradient(ellipse 70% 60% at 65% 0%, black 0%, transparent 72%);
+}
+
+/* subtle grain overlay for a premium, non-flat background */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-copper-deep);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@layer utilities {
+  .container-px {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  @media (min-width: 768px) {
+    .container-px {
+      padding-left: 4rem;
+      padding-right: 4rem;
+    }
+  }
+  @media (min-width: 1280px) {
+    .container-px {
+      padding-left: 6rem;
+      padding-right: 6rem;
+    }
+  }
+}
